@@ -1,12 +1,31 @@
 #How to use Matrix in your project
 
+> You can use this code template and then insert the code in the examples to see how it works
+
+
+```cpp
+#include <iostream>
+#include "Matrix.hpp"
+
+using namespace std;
+
+int main (void) {
+  srand((unsigned int)time(NULL)); // seed with current time
+  
+  // code in the examples goes here...
+
+  return 0;
+}
+```
+
+> After replacing `// code in the examples goes here...` with real code save this file as, for example, `Matrix_Code.cpp` and compile it like this: `g++ -I Matrix -L Matrix Matrix_Code.cpp -o Matrix_Code -lMatrix`, where `Matrix` is the path where you have `libMatrix.a` which you obtained after building _Matrix_ from source and `Matrix.hpp`.
 
 The most complete example is `Matrix_test/Tests.cpp`. Here is a list of all mathematical operations currently available and examples of usage.
 
  - addition and substraction
   - `matrix + matrix` and `matrix - matrix`
    ```cpp
-   Matrix a(2, 3), b=a, c=a;
+   Matrix a(2, 3), b(2, 3), c;
    
    a.Random(0, 1); // random values in range [0, 1]
    b.Zeroes();
@@ -71,6 +90,9 @@ The most complete example is `Matrix_test/Tests.cpp`. Here is a list of all math
 ##Vectorizing functions
 It's very easy to vectorize a function with _Matrix_:
 ```cpp
+#include <iostream>
+#include "Matrix.hpp"
+
 Matrix sigmoid(Matrix& z) {
     return 1.0 / (1.0 + exp(-z));
 }
@@ -82,7 +104,7 @@ int main (void) {
     
     Matrix result = sigmoid(N);
     
-    cout << result << endl;
+    cout << result.Prettify() << endl;
     
     return 0;
 }
