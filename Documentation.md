@@ -1,6 +1,6 @@
 #Matrix Documentation
 
-##Compilation 
+##Building Matrix 
 
 1. Clone this repo or download the zipfile
     1. Unzip the downloaded file if any
