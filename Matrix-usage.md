@@ -52,7 +52,7 @@ There are several ways to initialize a _Matrix_ object.
    Matrix a(row), b(data); // note that the shape will be calculated automatically
    ```
 
-You can also construct an empty matrix and then fill it using the methods described next.
+You can also construct an empty matrix and then fill it using the methods described in ["Populating matrices with data"](https://github.com/ForceBru/Matrix/wiki/Matrix-usage#populating-matrices-with-data).
 
 The most complete example is `Matrix_test/Tests.cpp`. Here is a list of all mathematical operations currently available and examples of usage.
 
@@ -159,6 +159,20 @@ int main (void) {
             // according to data in the file
   a.FromFile("matrix_a.txt");
   ```
+
+ - with values from a vector
+  ```cpp
+  vector<double> row = {1, 2, 3, 4, 5};
+   vector< vector<double> > data = {
+      {1, 2},
+      {2, 3},
+      {3, 4}
+   };
+
+   Matrix a, b; 
+   a.FromData(row); // note that the shape will be calculated automatically
+   b.FromData(data);
+  ```
   
  ###Matrix file format
  Input data row by row and column by column. Separate numbers with a whitespace, rows with new lines.
@@ -173,14 +187,14 @@ int main (void) {
  This will be converted into a 2X3 matrix.
  
  ###Outputting matrices
- If you want a matrix be shown to the user, he probably might not want to see numbers with a lot of precision. You may find it useful to use a function called `Prettify` to... make your matrices look nice to the users.
+ If you want a matrix be shown to the user, they probably might not want to see numbers with a lot of precision. You may find it useful to use a function called `Prettify` to make your matrices look nice to the users.
  
  ```cpp
  Matrix a(2, 3);
  
  a.Random(0, 2);
  
- cout << a.Prettify() << endl;
+ cout << a.Prettify() << ends; // output matrices with three digits of precision
  ```
  
- But if you need to save a matrix to a file doing this will lose (a lot of) precision. You'd better output it without using `Prettify` then.
+ But if you need to save a matrix to a file doing this will lose (quite a bit of) precision. You'd better output it without using `Prettify` then.
