@@ -18,7 +18,41 @@ int main (void) {
 }
 ```
 
-> After replacing `// code in the examples goes here...` with real code save this file as, for example, `Matrix_Code.cpp` and compile it like this: `g++ -I Matrix -L Matrix Matrix_Code.cpp -o Matrix_Code -lMatrix`, where `Matrix` is the path where you have `libMatrix.a` which you obtained after building _Matrix_ from source and `Matrix.hpp`.
+> After replacing `// code in the examples goes here...` with real code save this file as, for example, `Matrix_Code.cpp` and compile it like this: `g++ -I Matrix -L Matrix Matrix_Code.cpp -o Matrix_Code -lMatrix`, where `Matrix` is the path where you have `libMatrix.a` which you obtained after building _Matrix_ from source and `Matrix.hp`.
+
+##Constructing Matrix
+
+There are several ways to initialize a _Matrix_ object. 
+
+ - With no parameters
+
+   ```cpp
+   Matrix a;
+   ```
+ - Specifying shape
+
+   ```cpp
+   Matrix a(2, 3); // 2 rows and 3 columns
+   ```
+ - Initializing with data contained in a file
+
+   ```cpp
+   Matrix a("data.txt"); // provide filename (std::string only)
+   ```
+ - Filling with data contained in a vector or a vector of vectors
+
+   ```cpp
+   vector<double> row = {1, 2, 3, 4, 5};
+   vector< vector<double> > data = {
+      {1, 2},
+      {2, 3},
+      {3, 4}
+   };
+
+   Matrix a(row), b(data); // note that the shape will be calculated automatically
+   ```
+
+You can also construct an empty matrix and then fill it using the methods described next.
 
 The most complete example is `Matrix_test/Tests.cpp`. Here is a list of all mathematical operations currently available and examples of usage.
 
@@ -111,7 +145,7 @@ int main (void) {
 ```
 
 ##Populating matrices with data
- - with random values, ones or zeroes
+ - with random values, ones or zeros
   ```cpp
   Matrix a(2, 3), b(3, 4), c(4, 5);
   
