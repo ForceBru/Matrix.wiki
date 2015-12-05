@@ -10,7 +10,7 @@
 using namespace std;
 
 int main (void) {
-  srand((unsigned int)time(NULL)); // seed with current time
+  Matrix::Init() // initialize Matrix (do this only once)
   
   // code in the examples goes here...
 
@@ -28,7 +28,7 @@ The most complete example is `Matrix_test/Tests.cpp`. Here is a list of all math
    Matrix a(2, 3), b(2, 3), c;
    
    a.Random(0, 1); // random values in range [0, 1]
-   b.Zeroes();
+   b.Zeros();
    
    c = a + b;
    
@@ -44,7 +44,7 @@ The most complete example is `Matrix_test/Tests.cpp`. Here is a list of all math
    ```cpp
    Matrix a(2, 3);
    
-   a.Zeroes();
+   a.Zeros();
    
    a += 6.2;
    
@@ -117,7 +117,7 @@ int main (void) {
   
   a.Random(0, 1);
   b.Ones();
-  c.Zeroes();
+  c.Zeros();
   ```
  - with values from a file
   ```cpp
