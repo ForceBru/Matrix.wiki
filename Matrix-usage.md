@@ -198,3 +198,17 @@ int main (void) {
  ```
  
  But if you need to save a matrix to a file doing this will lose (quite a bit of) precision. You'd better output it without using `Prettify` then.
+
+
+##Getting properties of matrices
+
+ - Rows and columns count
+   - `Rows()` - get the number of rows in a matrix
+   - `Cols()` - returns the number of columns in a matrix
+ - Determine the type of a matrix
+   - `IsVect()` - returns true if `Matrix` is a vector (one-row matrix) and false otherwise
+   - `IsCol()` - returns true if `Matrix` represents a column (one-column matrix) and false otherwise
+   - `IsNum()` - returns true when a matrix contains only one number and false otherwise
+   - `IsSquare(unsigned n)` - check whether a matrix is square (pass the number of rows as a parameter)
+   
+   
