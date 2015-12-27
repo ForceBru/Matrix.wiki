@@ -103,7 +103,7 @@ The most complete example is `Matrix_test/Tests.cpp`. Here is a list of all math
   ```cpp
   Matrix a(2, 2); // square matrices only
   
-  cout << a.sqr() << endl;
+  cout << sqr(a) << endl;
   ```
  - matrix exponentiation (element-wise)
   ```cpp
