@@ -6,7 +6,7 @@
     1. Unzip the downloaded file if any
 2. Open console and change directory to where you've got a copy of _Matrix_
 3. Change directory to `Matrix-master`: `cd Matrix-master`
-4. ~~Generate object files and create a library~~
+4. Generate object files and create a library
 5. Run tests (optional)
     ```sh
     cd ../Matrix_test
@@ -15,7 +15,7 @@
 
 6. Use _Matrix_ in your project
 
-    All you need are headers called `Matrix.hp`, `Matrix.hxx` and `operators.hxx`.
+    All you need is a header called `Matrix.hpp`.
 
     Source file
 
@@ -24,11 +24,11 @@
     
     #include <iostream>
 
-    #include "Matrix.hpp" // you still need Matrix.hxx and operators.xx
+    #include "Matrix.hpp"
 
     
     int main() {
-        Matrix<> a;
+        Matrix a;
         a.Random();
     
         std::cout << a << '\n';
