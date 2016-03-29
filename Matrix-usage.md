@@ -10,7 +10,7 @@
 using namespace std;
 
 int main (void) {
-  Matrix<>::Init() // initialize Matrix (do this only once)
+  Matrix::Init() // initialize Matrix (do this only once)
   
   // code in the examples goes here...
 
@@ -27,17 +27,17 @@ There are several ways to initialize a _Matrix_ object.
  - With no parameters
 
    ```cpp
-   Matrix<> a;
+   Matrix a;
    ```
  - Specifying shape
 
    ```cpp
-   Matrix<> a(2, 3); // 2 rows and 3 columns
+   Matrix a(2, 3); // 2 rows and 3 columns
    ```
  - Initializing with data contained in a file
 
    ```cpp
-   Matrix<> a("data.txt"); // provide filename (std::string only)
+   Matrix a("data.txt"); // provide filename (std::string only)
    ```
  - Filling with data contained in a vector or a vector of vectors
 
@@ -49,7 +49,7 @@ There are several ways to initialize a _Matrix_ object.
       {3, 4}
    };
 
-   Matrix<> a(row), b(data); // note that the shape will be calculated automatically
+   Matrix a(row), b(data); // note that the shape will be calculated automatically
    ```
 
 You can also construct an empty matrix and then fill it using the methods described in ["Populating matrices with data"](https://github.com/ForceBru/Matrix/wiki/Matrix-usage#populating-matrices-with-data).
@@ -59,7 +59,7 @@ The most complete example is `Matrix_test/Tests.cpp`. Here is a list of all math
  - addition and substraction
   - `matrix + matrix` and `matrix - matrix`
    ```cpp
-   Matrix<> a(2, 3), b(2, 3), c;
+   Matrix a(2, 3), b(2, 3), c;
    
    a.Random(0, 1); // random values in range [0, 1]
    b.Zeros();
@@ -76,7 +76,7 @@ The most complete example is `Matrix_test/Tests.cpp`. Here is a list of all math
    ```
   - `matrix + number` and `matrix - number` (element-wise and interchangeable)
    ```cpp
-   Matrix<> a(2, 3);
+   Matrix a(2, 3);
    
    a.Zeros();
    
@@ -88,7 +88,7 @@ The most complete example is `Matrix_test/Tests.cpp`. Here is a list of all math
  - multiplication
   - `matrix * matrix` and `matrix * number` (last case interchangeable)
    ```cpp
-   Matrix<> a(2, 3), b(3, 4), c(2, 4);
+   Matrix a(2, 3), b(3, 4), c(2, 4);
    
    a.Random();
    b.Random();
@@ -101,19 +101,19 @@ The most complete example is `Matrix_test/Tests.cpp`. Here is a list of all math
   - `number / matrix` and `matrix / number` only (element-wise)
  - raising to power of two
   ```cpp
-  Matrix<> a(2, 2); // square matrices only
+  Matrix a(2, 2); // square matrices only
   
   cout << sqr(a) << endl;
   ```
  - matrix exponentiation (element-wise)
   ```cpp
-  Matrix<> a(3, 5);
+  Matrix a(3, 5);
   
   cout << exp(a) << endl;
   ```
  - negation
   ```cpp
-  Matrix<> a(2, 4);
+  Matrix a(2, 4);
   
   a.Random();
   
@@ -127,16 +127,16 @@ It's very easy to vectorize a function with _Matrix_:
 #include <iostream>
 #include "Matrix.hpp"
 
-Matrix<> sigmoid(Matrix<>& z) {
+Matrix sigmoid(Matrix& z) {
     return 1.0 / (1.0 + exp(-z));
 }
 
 int main (void) {
-    Matrix<> N(3, 5);
+    Matrix N(3, 5);
     
     N.Random(0, 1);
     
-    Matrix<> result = sigmoid(N);
+    Matrix result = sigmoid(N);
     
     cout << result.Prettify() << endl;
     
@@ -147,7 +147,7 @@ int main (void) {
 ##Populating matrices with data
  - with random values, ones or zeros
   ```cpp
-  Matrix<> a(2, 3), b(3, 4), c(4, 5);
+  Matrix a(2, 3), b(3, 4), c(4, 5);
   
   a.Random(0, 1);
   b.Ones();
@@ -155,7 +155,7 @@ int main (void) {
   ```
  - with values from a file
   ```cpp
-  Matrix<> a; // shape will be calculated automatically
+  Matrix a;  // shape will be calculated automatically
              // according to data in the file
   a.FromFile("matrix_a.txt");
   ```
@@ -169,7 +169,7 @@ int main (void) {
       {3, 4}
    };
 
-   Matrix<> a, b; 
+   Matrix a, b; 
    a.FromData(row); // note that the shape will be calculated automatically
    b.FromData(data);
   ```
@@ -190,7 +190,7 @@ int main (void) {
  If you want a matrix be shown to the user, they probably might not want to see numbers with a lot of precision. You may find it useful to use a function called `Prettify` to make your matrices look nice to the users.
  
  ```cpp
- Matrix<> a(2, 3);
+ Matrix a(2, 3);
  
  a.Random(0, 2);
  
